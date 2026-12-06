@@ -826,3 +826,101 @@ a.nav:hover span {
     main {
         margin:30px 15px;
 }
+ 
+<head>
+ 
+    <style>
+        /* container invi */
+        .yt-invisible-container {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+ 
+    <!-- repro invisible -->
+    <div class="yt-invisible-container" aria-hidden="true">
+        <div id="ytInvisiblePlayer"></div>
+    </div>
+ 
+    <script>
+        // =========================================================
+        // pon aquí los videos de yutu, se reproducirán en bucle cuando termine la última cansión
+        // =========================================================
+        const ytPlaylist = [
+            "https://www.youtube.com/watch?v=kMNmL2B-rrw",
+            "https://www.youtube.com/watch?v=zCmpylsylDU",
+            "LINK DE VIDEO"
+        ];
+ 
+        function getYouTubeID(url) {
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : url.trim();
+        }
+ 
+        let player = null;
+        let isPlayerReady = false;
+        let isPlaying = false;
+        let currentIndex = 0;
+ 
+        // Cargar API oficial de YouTube
+        const ytScript = document.createElement('script');
+        ytScript.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(ytScript);
+ 
+        window.onYouTubeIframeAPIReady = function () {
+            player = new YT.Player('ytInvisiblePlayer', {
+                height: '1',
+                width: '1',
+                videoId: getYouTubeID(ytPlaylist[0]),
+                playerVars: {
+                    autoplay: 1,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    iv_load_policy: 3,
+                    modestbranding: 1,
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: function (e) {
+                        isPlayerReady = true;
+                        e.target.setVolume(80);
+                        e.target.playVideo();
+                    },
+                    onStateChange: function (e) {
+                        if (e.data === YT.PlayerState.PLAYING) {
+                            isPlaying = true;
+                        } else if (e.data === YT.PlayerState.PAUSED) {
+                            isPlaying = false;
+                        } else if (e.data === YT.PlayerState.ENDED) {
+                            // Pasa automáticamente a la siguiente canción en bucle
+                            currentIndex = (currentIndex + 1) % ytPlaylist.length;
+                            player.loadVideoById(getYouTubeID(ytPlaylist[currentIndex]));
+                            player.playVideo();
+                        }
+                    }
+                }
+            });
+        };
+ 
+        // Si el navegador bloquea el autoplay con sonido, se activa solo al primer clic, tecla o toque
+        function unlockAutoplay() {
+            if (isPlayerReady && player && !isPlaying) {
+                player.playVideo();
+            }
+        }
+ 
+        document.addEventListener('click', unlockAutoplay, { once: true });
+        document.addEventListener('keydown', unlockAutoplay, { once: true });
+        document.addEventListener('touchstart', unlockAutoplay, { once: true });
+    </script>
+</body>
