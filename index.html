@@ -2,15 +2,17 @@
 <html lang="en" >
 <head>
   <meta charset="UTF-8">
-
+ 
   <link rel="stylesheet" href="./style.css">
-
+ 
 </head>
+ 
 <body>
+ 
 <!-- partial:index.partial.html -->
 <html><head>
 <link rel="stylesheet" media="screen" href="https://assets.tumblr.com/client/prod/standalone/blog-network-npf/index.build.css?_v=28e129e6980bd6eb62e58629b2950a27"><link href='https://fonts.googleapis.com/css?family=Public+Sans:300,300i,400,400i,600,600i,700,700i|Philosopher:400,400i,700,700i' rel='stylesheet'><link href="https://static.tumblr.com/p0knose/yKlp5mq5l/normalize.css" rel="stylesheet"/><link href="https://static.tumblr.com/0podkko/xIbplezmo/modified_photosets.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/gh/antonps/outicons@master/complete/css/outicons.css" rel="stylesheet"/>
-
+ 
 <title>corpse</title>
 <script type="text/javascript">
       document.onkeydown = function(){return false};
@@ -18,7 +20,7 @@
     </script>
 <script>
 $(document).ready(function(){
-    
+ 
     var blocks = document.querySelectorAll(".tb[data-tag]");
     var readData, insert;
     var name = "samsantech";
@@ -28,7 +30,7 @@ $(document).ready(function(){
         var tag = $block.attr("data-tag");
         bigTagBox(block,name,tag);
     } 
-  
+ 
     var chatName = ".label span";
     var colourSet = [
       "var(--color-one)",
@@ -40,7 +42,7 @@ $(document).ready(function(){
     	var chatDivs = $(this)[0].getElementsByClassName("chat");
     	colourChat(chatDivs,chatName,colourSet);
     });
-    
+ 
     $(".photo img").initialize(function(){
         $(this).lazyload({
             placeholder:"https://static.tumblr.com/twte3d7/RSvlio0k5/grey.gif",
@@ -48,9 +50,9 @@ $(document).ready(function(){
             threshold:150
         });
     });
-    
+ 
     var infScr=false;
-    
+ 
     if((!$("#pagination").length) || (infScr && !$("#manual").length)){
         $("#postmargin").css("padding-right","0");
         $("#portrait").hide();
@@ -59,184 +61,85 @@ $(document).ready(function(){
 });
 </script>
 </head>
-
+ 
 <body>
 <div id="left"></div><div id="left2"></div><main><section id="sidebar"><aside class="ia-container">			
 		<figure class="one"><input type="radio" name="radio-set" id="one" checked="checked" /><figcaption class="main">
-      
+ 
 <!-- imagen de la primera pestaña --><img src="https://i.postimg.cc/JzQhqTRD/11.jpg"/><div><h1><a>Neuroticism</a></h1></div></figcaption><figure class="two"><input type="radio" name="radio-set" id="two" /><figcaption><div><div class="desc">
 							I guess I'm a pretty [sick] guy.
 						</div></div></figcaption><figure class="three"><input type="radio" name="radio-set" id="three"/>
 <figcaption><div class="menu"><a title="">S<span class=""></span></a><a title="">I<span class=""></span></a><a title="">C<span class=""></span></a><a title="">K<span class=""></span></a></div><div class="pages"><a >Oddity</a><a >Terrified</a><a >Bring her back</a><a >When evil lurks</a></div></figcaption>
 <figure class="four"><input type="radio" name="radio-set" id="four"/><figcaption><div class="highlight"><div>
-  
+ 
   <!-- imagen de la última pestaña --><img style="height:265px; width: 280px;" src="https://i.postimg.cc/MGYsPgpQ/nrse.png"><p>Bölvuð sé ætt þín.</p></div></div> </figcaption>	
 					</figure></figure></figure></figure></aside>
-  
+ 
   <!-- imagen-icono circular --><nav id="radio"><label for="one"><img src="https://i.postimg.cc/fy7wBkT2/314.png"/><p>vyr</p><div class="gradient"></div></label></nav></section>
 </section></main></body></html>
 <!-- partial -->
-  
+ 
 </body>
 </html>
-<head>
  
-    <style>
-</head>
-<body> 
-    <!-- repro invisible -->
-    <div class="yt-invisible-container" aria-hidden="true">
-        <div id="ytInvisiblePlayer"></div>
-    </div>
+ <!---+++  MUSIC PLAYER #02 by @glenthemes  +++--->
+<!----++   glen-docs.gitlab.io/player/02   ++---->
+<link href="//glen-players.gitlab.io/02/setup.css" rel="stylesheet">
+<script src="//glen-players.gitlab.io/02/init.js"></script>
  
-    <script>
-        // =========================================================
-        // pon aquí los videos de yutu, se reproducirán en bucle cuando termine la última cansión
-        // =========================================================
-        const ytPlaylist = [
-            "https://www.youtube.com/watch?v=kMNmL2B-rrw",
-            "https://www.youtube.com/watch?v=zCmpylsylDU",
-            "LINK DE VIDEO"
-        ];
+<!-- music player options list -->
+<style element="glenplayer02">
+[glenplayer02]{
  
-        function getYouTubeID(url) {
-            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return match ? match[1] : url.trim();
-        }
+    /* general options */
+    --MusicPlayer-Position:"bottom left";
+    --MusicPlayer-Corner-Offset:1rem;
+    --MusicPlayer-FadeIn-Speed:0.25s;
+    --MusicPlayer-Gap-1:10px;
+    --MusicPlayer-Gap-2:10px;
+    z-index:99; /* increase this number if you can't see or click your music player */
  
-        let player = null;
-        let isPlayerReady = false;
-        let isPlaying = false;
-        let currentIndex = 0;
+    /* player buttons */
+    --MusicPlayer-Buttons-Style:"outline"; /* "outline" or "fill" */
+    --MusicPlayer-Buttons-Size:0.95rem;
+    --MusicPlayer-Buttons-Color:#606576;
+    --MusicPlayer-Buttons-Padding:6px;
  
-        // Cargar API oficial de YouTube
-        const ytScript = document.createElement('script');
-        ytScript.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(ytScript);
+    /* musical note icon */
+    --MusicPlayer-Decoration-Icon-Size:0.75rem;
+    --MusicPlayer-Decoration-Icon-Color:#606576;
  
-        window.onYouTubeIframeAPIReady = function () {
-            player = new YT.Player('ytInvisiblePlayer', {
-                height: '1',
-                width: '1',
-                videoId: getYouTubeID(ytPlaylist[0]),
-                playerVars: {
-                    autoplay: 1,
-                    controls: 0,
-                    disablekb: 1,
-                    fs: 0,
-                    iv_load_policy: 3,
-                    modestbranding: 1,
-                    playsinline: 1,
-                    rel: 0
-                },
-                events: {
-                    onReady: function (e) {
-                        isPlayerReady = true;
-                        e.target.setVolume(80);
-                        e.target.playVideo();
-                    },
-                    onStateChange: function (e) {
-                        if (e.data === YT.PlayerState.PLAYING) {
-                            isPlaying = true;
-                        } else if (e.data === YT.PlayerState.PAUSED) {
-                            isPlaying = false;
-                        } else if (e.data === YT.PlayerState.ENDED) {
-                            // Pasa automáticamente a la siguiente canción en bucle
-                            currentIndex = (currentIndex + 1) % ytPlaylist.length;
-                            player.loadVideoById(getYouTubeID(ytPlaylist[currentIndex]));
-                            player.playVideo();
-                        }
-                    }
-                }
-            });
-        };
+    /* song name */
+    --MusicPlayer-Song-Name-Font:"Readex Pro";
+    --MusicPlayer-Song-Name-Font-Size:0.75rem;
+    --MusicPlayer-Song-Name-Color:#606576;
  
-        // Si el navegador bloquea el autoplay con sonido, se activa solo al primer clic, tecla o toque
-        function unlockAutoplay() {
-            if (isPlayerReady && player && !isPlaying) {
-                player.playVideo();
-            }
-        }
+    /* (optional) if you have multiple players */
+    --MusicPlayer-Multiple-Players-Spacing:10px;
+    --MusicPlayer-Multiple-Players-Autoplay-Next:"no";
+    --MusicPlayer-Multiple-Players-Loop-List:"no";
  
-        document.addEventListener('click', unlockAutoplay, { once: true });
-        document.addEventListener('keydown', unlockAutoplay, { once: true });
-        document.addEventListener('touchstart', unlockAutoplay, { once: true });
-    </script>
-</body>
-       <div class="yt-invisible-container" aria-hidden="true">
-        <div id="ytInvisiblePlayer"></div>
-    </div>
+}/* don't delete this bracket */
+</style><!--don't delete this line-->
  
-    <script>
-       // =========================================================
-        // pon aquí los videos de yutu, se reproducirán en bucle cuando termine la última cansión
-        // =========================================================
-        const ytPlaylist = [
-            "https://www.youtube.com/watch?v=kMNmL2B-rrw",
-            "video yutu",
-            "video yutu"
-        ];
+<!-- music player starts here -->
+<div glenplayer02>
+    <!--- player buttons --->
+    <button play-button aria-label="Play"></button>
+    <button pause-button aria-label="Pause"></button>
  
-        function getYouTubeID(url) {
-            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return match ? match[1] : url.trim();
-        }
+    <!--- decoration icon --->
+    <!--- aa-line-icons.gitlab.io/i/icons-list --->
+    <i class="aa-line-icons" icon-name="music-2"></i>
  
-        let player = null;
-        let isPlayerReady = false;
-        let isPlaying = false;
-        let currentIndex = 0;
+    <!--- song name --->
+    <figcaption song-name uppercase="yes">
+        Sound of the End
+    </figcaption>
  
+    <!--- song file URL --->
+    <!--- PLEASE READ: linktr.ee/direct_file_links --->
+    <audio src="https://od.lk/s/OV8yMzY0NTcxMTRf/Sound_of_the_End_Quiet.mp3" volume="100%"></audio>
+</div><!--don't delete this line-->
  
-        const ytScript = document.createElement('script');
-        ytScript.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(ytScript);
- 
-        window.onYouTubeIframeAPIReady = function () {
-            player = new YT.Player('ytInvisiblePlayer', {
-                height: '1',
-                width: '1',
-                videoId: getYouTubeID(ytPlaylist[0]),
-                playerVars: {
-                    autoplay: 1,
-                    controls: 0,
-                    disablekb: 1,
-                    fs: 0,
-                    iv_load_policy: 3,
-                    modestbranding: 1,
-                    playsinline: 1,
-                    rel: 0
-                },
-                events: {
-                    onReady: function (e) {
-                        isPlayerReady = true;
-                        e.target.setVolume(80);
-                        e.target.playVideo();
-                    },
-                    onStateChange: function (e) {
-                        if (e.data === YT.PlayerState.PLAYING) {
-                            isPlaying = true;
-                        } else if (e.data === YT.PlayerState.PAUSED) {
-                            isPlaying = false;
-                        } else if (e.data === YT.PlayerState.ENDED) {
-                            currentIndex = (currentIndex + 1) % ytPlaylist.length;
-                            player.loadVideoById(getYouTubeID(ytPlaylist[currentIndex]));
-                            player.playVideo();
-                        }
-                    }
-                }
-            });
-        };
- 
-        // Respaldo de autoplay 
-        function unlockAutoplay() {
-            if (isPlayerReady && player && !isPlaying) {
-                player.playVideo();
-            }
-        }
- 
-        document.addEventListener('click', unlockAutoplay, { once: true });
-        document.addEventListener('keydown', unlockAutoplay, { once: true });
-        document.addEventListener('touchstart', unlockAutoplay, { once: true });
-    </script>
- 
+<!------- END MUSIC PLAYER ------->
